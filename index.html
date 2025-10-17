@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World Page</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Embedded CSS for custom styling and responsive centering -->
+    <style>
+        body {
+            background-color: #f8f9fa; /* Light background for the page */
+            color: #343a40; /* Default text color */
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh; /* Ensure body takes full viewport height */
+            margin: 0; /* Remove default body margin */
+            display: flex; /* Use flexbox for centering content */
+            align-items: center; /* Vertically center content */
+            justify-content: center; /* Horizontally center content */
+        }
+        .custom-container {
+            /* Using a custom class to avoid overriding Bootstrap's .container padding/max-width */
+            padding: 2rem;
+            border-radius: 0.5rem;
+            background-color: #ffffff;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            max-width: 90%; /* Responsive max-width */
+            text-align: center;
+        }
+        /* Media query for smaller screens, if needed for further adjustments */
+        @media (max-width: 768px) {
+            .custom-container {
+                padding: 1.5rem;
+            }
+            .display-4 {
+                font-size: 2.5rem; /* Adjust font size for smaller screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="custom-container">
+        <h1 id="greeting" class="display-4 text-primary">Hello World</h1>
+    </div>
+
+    <!-- Bootstrap JS CDN (Popper and JS bundle) -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlcoVSVnQxFG3sNLbsvaK+EVP2qYyprSMf+EA+a7xSAJ" crossorigin="anonymous"></script>
+
+    <!-- Embedded JavaScript for simple page load check and error handling -->
+    <script>
+        // Use DOMContentLoaded to ensure the DOM is fully loaded before trying to access elements
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const greetingElement = document.getElementById('greeting');
+
+                if (greetingElement) {
+                    console.log('Page loaded successfully. Greeting element found and displaying:', greetingElement.textContent);
+                    // Example of dynamic content update or style application after verification
+                    // greetingElement.style.color = 'darkblue';
+                } else {
+                    // Log an error if the required element is not found
+                    console.error('Error: Greeting element with ID "greeting" not found on the page!');
+                    // Optionally, display a fallback message or alert to the user
+                    // alert('An essential part of the page could not be loaded. Please try again.');
+                }
+            } catch (error) {
+                // Catch any unexpected JavaScript errors during execution
+                console.error('An unexpected JavaScript error occurred during page initialization:', error);
+                // Optionally, display a more generic error message
+                // alert('An unexpected error occurred. Please try again later.');
+            }
+        });
+
+        // Basic error handling for external script loading failures (less common for CDN but good practice)
+        window.addEventListener('error', function(event) {
+            // Check if the error is related to script loading
+            if (event.target && event.target.tagName === 'SCRIPT' && event.target.src) {
+                console.error(`Failed to load script: ${event.target.src}. Check network connection or CDN status.`);
+            } else if (event.target && event.target.tagName === 'LINK' && event.target.href) {
+                console.error(`Failed to load stylesheet: ${event.target.href}. Check network connection or CDN status.`);
+            }
+            // You can also prevent default error handling if desired for specific errors
+            // event.preventDefault();
+        }, true); // Use capture phase to catch errors from external scripts
+    </script>
+</body>
+</html>
